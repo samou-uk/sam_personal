@@ -25,7 +25,7 @@ export default function ResumePage() {
                 or download a PDF.
               </p>
               <p className="mt-2 text-xs text-slate-400 dark:text-slate-500 font-light">
-                Current as of 04/03/2026.
+                Current as of 21 December 2026.
               </p>
             </div>
 

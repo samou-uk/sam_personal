@@ -12,7 +12,7 @@ const education = [
     dates: '2023 — present',
     degree:
       'Bachelor of Mathematics — Mathematics/Financial Analysis & Risk Management and Statistics (joint honours), Computational Mathematics minor.',
-    details: "President's Scholarship.",
+    details: ["President's Scholarship.", 'Passed the CFA Level I exam, August 2026.'],
     coursework: [
       'Optimization',
       'Computational Finance',
@@ -75,9 +75,11 @@ function EduEntry({ edu, index }: { edu: Education; index: number }) {
           {edu.degree}
         </p>
 
-        <p className="max-w-2xl text-sm font-light leading-relaxed text-slate-600 dark:text-slate-400">
-          {edu.details}
-        </p>
+        <div className="max-w-2xl space-y-1 text-sm font-light leading-relaxed text-slate-600 dark:text-slate-400">
+          {(Array.isArray(edu.details) ? edu.details : [edu.details]).map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
 
         {edu.coursework && edu.coursework.length > 0 && (
           <ul className="max-w-xl space-y-1.5 border-l border-slate-300 pl-4 dark:border-slate-700">
