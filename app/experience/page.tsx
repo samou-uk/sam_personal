@@ -10,11 +10,18 @@ const experiences = [
     title: 'Financial Accounting Co-op',
     company: 'Hove Street Properties',
     location: 'Toronto, Canada',
-    date: 'May 2026 – Present',
+    date: 'May 2026 – December 2026',
     image: '/hove.jpeg',
     summary:
-      'Hove Street Properties is a privately owned and controlled real estate group, providing a full spectrum of investment, asset, property management and construction services for over 200 properties in North America.',
+      'Automated the budget upload process with a built-in reconciliation check, reducing processing time by 94% and minimizing errors.',
     points: [
+      'Prepared monthly financial reporting packages for 5+ entities with varying capital structures (month-end accounting, NOI variance analysis, CapEx, and YoY commentary) for Tagetik reporting by business day 5.',
+      'Built a VBA tool automating intercompany reconciliations across 30+ related-party GLs, cutting a 10-hour process to <15 minutes.',
+      'Automated the budget upload process with a built-in reconciliation check, reducing processing time by 94% and minimizing errors.',
+      'Recast net income for 7 US entities to Canadian tax basis, incorporating CCA and other tax adjustments for Canadian filings.',
+      'Consolidated net income across 100+ properties, aggregating CAM & rental income from in-house and 3rd-party asset managers, eliminating intercompany balances, and investigating FX variances in MRI and QuickBooks subledgers.',
+      'Computed portfolio-level distributions for 2 portfolios from past & forecasted cash flows from third-party and in-house PMs.',
+      'Built a monthly cash flow forecast for Hove Street\'s corporate entity, separating committed from variable flows to confirm liquidity.',
     ],
   },
   {
@@ -93,7 +100,6 @@ export default function ExperiencePage() {
               {experiences.map((exp, index) => {
                 const isExpanded = expandedIndex === index
                 const hasPoints = (exp.points?.length ?? 0) > 0
-                const showStars = exp.company !== 'Hove Street Properties'
 
                 const headerBody = (
                   <div className="flex items-start gap-3.5 sm:gap-6">
@@ -130,18 +136,12 @@ export default function ExperiencePage() {
                             </p>
                           </div>
 
-                          <p
-                            className={`text-sm font-light leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base ${
-                              showStars ? 'flex gap-2 sm:gap-2.5' : ''
-                            }`}
-                          >
-                            {showStars && (
-                              <Star
-                                className="mt-1 h-3.5 w-3.5 shrink-0 fill-primary/25 text-primary dark:fill-[#ADD8E6]/25 dark:text-[#ADD8E6]"
-                                strokeWidth={1.5}
-                                aria-hidden
-                              />
-                            )}
+                          <p className="flex gap-2 text-sm font-light leading-relaxed text-slate-600 dark:text-slate-300 sm:gap-2.5 sm:text-base">
+                            <Star
+                              className="mt-1 h-3.5 w-3.5 shrink-0 fill-primary/25 text-primary dark:fill-[#ADD8E6]/25 dark:text-[#ADD8E6]"
+                              strokeWidth={1.5}
+                              aria-hidden
+                            />
                             <span>{exp.summary}</span>
                           </p>
                         </div>
