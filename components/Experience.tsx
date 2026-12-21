@@ -5,8 +5,9 @@ import { motion } from 'framer-motion'
 
 const experiences = [
   {
-    title: 'Financial Accounting Co-op',
+    title: 'Financial Accountant Co-op',
     company: 'Hove Street Properties',
+    team: 'Canadian Portfolio',
     location: 'Toronto, Ontario, Canada · On-site',
     date: 'May 2026 – December 2026',
     points: [
@@ -35,7 +36,7 @@ const experiences = [
   {
     title: 'Application Developer (Part-time & Remote)',
     company: 'Hans Holdings Management',
-    location: 'Basingstoke, United Kingdom',
+    location: 'Basingstoke, UK',
     date: 'August 2024 – September 2025',
     points: [
       'Shipped a RESTful Flask-based reservation system; £2,000+ annual savings, 1,700+ week-one bookings, 30,000+ month-one visits.',
@@ -47,7 +48,7 @@ const experiences = [
   {
     title: 'Business Systems Intern',
     company: 'Fortune Foods UK',
-    location: 'Reading, United Kingdom',
+    location: 'Reading, UK',
     date: 'May 2024 – August 2024',
     points: [
       'Launched a secure B2B e-commerce site (Shopify, Liquid, JS) with a React marketing site, driving 6.1k+ verified sessions, 65% returning customers, and 58.4% referral-driven sales.',
@@ -60,7 +61,7 @@ const experiences = [
   {
     title: 'Website Developer',
     company: 'Cmart Oriental Foods',
-    location: 'Reading, England, United Kingdom',
+    location: 'Reading, England, UK',
     date: 'May 2020 – July 2023',
     points: [
       'Built and maintained a Shopify storefront over 3+ years (now decommissioned), launched during COVID-19 to support local food access and continuity of business operations, generating £100k+ in total sales.',
@@ -106,8 +107,10 @@ export default function Experience() {
                       {exp.title}
                     </h3>
                     <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600 font-light">
-                      <span className="font-medium">{exp.company}</span>
-                      <span className="text-slate-400">·</span>
+                      <span className="font-medium">
+                        {exp.company}
+                        {'team' in exp && exp.team ? ` · ${exp.team}` : ''}
+                      </span>
                       <span>{exp.location}</span>
                       <span className="text-slate-400">·</span>
                       <span>{exp.date}</span>

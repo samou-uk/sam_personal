@@ -14,7 +14,7 @@ const education = [
   },
   {
     school: 'Tonbridge School',
-    location: 'Tonbridge, United Kingdom',
+    location: 'Tonbridge, UK',
     dates: '2021 — 2023',
     degree: 'A-Levels in Mathematics, Physics and Computer Science, AS Further Mathematics',
     details: 'House Praepostor (Prefect), Competitive Coding Society, Fencing Team, Tennis, Field Hockey XIII, Berkshire Youth Symphony Orchestra',

@@ -7,8 +7,9 @@ import { ChevronDown, Star } from 'lucide-react'
 
 const experiences = [
   {
-    title: 'Financial Accounting Co-op',
+    title: 'Financial Accountant Co-op',
     company: 'Hove Street Properties',
+    team: 'Canadian Portfolio',
     location: 'Toronto, Canada',
     date: 'May 2026 – December 2026',
     image: '/hove.jpeg',
@@ -42,7 +43,7 @@ const experiences = [
   {
     title: 'Application Developer (Part-time & Remote)',
     company: 'Hans Holdings Management',
-    location: 'Basingstoke, United Kingdom',
+    location: 'Basingstoke, UK',
     date: 'August 2024 – September 2025',
     image: '/hans.png',
     summary: 'Built production Flask reservation system with £2,000+ annual savings, GDPR compliance, and 1,700+ week-one bookings.',
@@ -56,7 +57,7 @@ const experiences = [
   {
     title: 'Business Systems Intern',
     company: 'Fortune Foods UK',
-    location: 'Reading, United Kingdom',
+    location: 'Reading, UK',
     date: 'May 2024 – August 2024',
     image: '/ffuk.jpg',
     summary: 'Launched B2B e-commerce platform with 58.4% referral-driven sales, 65% returning customers, and automation cutting creation time by 80% and production time by 50%.',
@@ -71,7 +72,7 @@ const experiences = [
   {
     title: 'Website Developer',
     company: 'Cmart Oriental Foods',
-    location: 'Reading, United Kingdom',
+    location: 'Reading, UK',
     date: 'May 2020 – July 2023',
     image: '/cmart.png',
     summary:
@@ -124,15 +125,20 @@ export default function ExperiencePage() {
                             {exp.title}
                           </h2>
 
-                          <div className="mb-3 space-y-0.5 text-sm font-light text-slate-500 dark:text-slate-400 sm:mb-4 sm:flex sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1 sm:space-y-0">
-                            <p className="font-light text-slate-900 dark:text-slate-100">{exp.company}</p>
-                            <p className="sm:inline">
-                              <span className="hidden text-slate-300 dark:text-slate-600 sm:inline">· </span>
-                              {exp.location}
+                          <div className="mb-3 space-y-0.5 text-sm font-light text-slate-500 dark:text-slate-400 sm:mb-4">
+                            <p className="font-light text-slate-900 dark:text-slate-100">
+                              {exp.company}
+                              {'team' in exp && exp.team ? (
+                                <>
+                                  <span className="text-slate-300 dark:text-slate-600"> · </span>
+                                  <span className="text-slate-500 dark:text-slate-400">{exp.team}</span>
+                                </>
+                              ) : null}
                             </p>
-                            <p className="sm:inline">
-                              <span className="hidden text-slate-300 dark:text-slate-600 sm:inline">· </span>
-                              {exp.date}
+                            <p>
+                              {exp.location}
+                              <span className="text-slate-300 dark:text-slate-600"> · </span>
+                              <span className="whitespace-nowrap">{exp.date}</span>
                             </p>
                           </div>
 
